@@ -1,11 +1,15 @@
-# Interactive Website
+# Accessible Website
 
-Ontwerp en maak een interactieve website voor een opdrachtgever.
+Ontwerp en maak voor een opdrachtgever een website toegankelijk volgens WCAG richtlijnen.
 
-De instructie vind je in: [WIKI](https://github.com/fdnd-task/fix-the-flow-interactive-website/wiki)
+De instructie van deze leertaak staat in [WIKI](https://github.com/fdnd-task/all-human-accessible-website/wiki)
 
-# Titel
-<!-- Geef je project een titel en schrijf in één zin wat het is -->
+## Inhoudsopgave
+
+  * [Beschrijving](#beschrijving)
+  * [Kenmerken](#kenmerken)
+  * [Bronnen](#bronnen)
+  * [Licentie](#licentie)
 
 ## Beschrijving
 <!-- In de Beschrijving staat hoe je project er uit ziet, hoe het werkt en wat je er mee kan. -->
@@ -13,11 +17,9 @@ De instructie vind je in: [WIKI](https://github.com/fdnd-task/fix-the-flow-inter
 <!-- Voeg een link toe naar Github Pages 🌐-->
 
 ## Kenmerken
-<!-- Bij Kenmerken staat welke technieken zijn gebruikt en hoe. Wat is de HTML structuur? Wat zijn de belangrijkste dingen in CSS? Wat is er met JS gedaan en hoe? -->
+<!-- Bij Kenmerken staat welke technieken zijn gebruikt en hoe. Wat is de HTML structuur? Wat zijn de belangrijkste dingen in CSS? Wat is er met Javascript gedaan en hoe? Misschien heb je een framwork of library gebruikt? -->
 
 ## Bronnen
 
 ## Licentie
-
 This project is licensed under the terms of the [MIT license](./LICENSE).
-
