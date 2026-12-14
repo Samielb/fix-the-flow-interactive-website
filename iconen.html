@@ -38,6 +38,20 @@
             <p>Kies een icoon om de stijlen te bekijken. Kopieer de SVG-code of download het bestand.</p>
         </header>
 
+        <section class="icon-filters" aria-labelledby="filter-titel">
+            <h2 id="filter-titel">Vind een icoon</h2>
+            <label class="icon-zoek-label" for="icon-search">Zoek op naam</label>
+            <input id="icon-search" class="icon-zoekveld" type="search" placeholder="Bijvoorbeeld: afval of paspoort">
+            <fieldset class="categorie-filters">
+                <legend>Filter op categorie</legend>
+                <div id="category-filters" class="categorie-keuzes"></div>
+            </fieldset>
+            <div class="filter-onderkant">
+                <p id="filter-resultaat" class="filter-resultaat" aria-live="polite"></p>
+                <button id="clear-filters" class="filter-wissen" type="button">Wis filters</button>
+            </div>
+        </section>
+
         <div id="icon-grid" class="icon-keuze-raster"></div>
     </main>
 

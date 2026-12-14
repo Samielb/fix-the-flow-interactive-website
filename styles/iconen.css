@@ -2,6 +2,19 @@
 .iconenpagina { padding-block: 56px 80px; }
 .iconen-intro { max-width: 720px; margin-bottom: 36px; }
 .iconen-intro p { font-size: 1.1rem; }
+.icon-filters { margin-bottom: 28px; padding: 22px; border: 1px solid var(--lijn); border-radius: 8px; background: var(--vlak); }
+.icon-filters h2 { margin: 0 0 14px; font-size: 1.2rem; }
+.icon-zoek-label { display: block; margin-bottom: 6px; font-weight: 600; }
+.icon-zoekveld { width: min(100%, 440px); padding: 10px 12px; border: 1px solid var(--lijn); border-radius: 5px; background: var(--achtergrond); color: var(--tekst); font: inherit; }
+.icon-zoekveld:focus-visible, .categorie-keuzes input:focus-visible, .filter-wissen:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.categorie-filters { margin: 18px 0 0; padding: 0; border: 0; }
+.categorie-filters legend { margin-bottom: 10px; font-weight: 600; }
+.categorie-keuzes { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+.categorie-keuzes label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+.categorie-keuzes input { width: 18px; height: 18px; accent-color: var(--accent); }
+.filter-onderkant { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.filter-resultaat { margin: 0; font-size: .9rem; }
+.filter-wissen { padding: 7px 10px; border: 1px solid var(--lijn); border-radius: 5px; background: transparent; color: var(--tekst); font: inherit; cursor: pointer; }
 .icon-keuze-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 14px; }
 .icon-keuze {
   display: grid;

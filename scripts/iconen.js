@@ -1,5 +1,4 @@
-﻿// Ieder icoon staat apart in deze lijst.
-// naam is de tekst die je op de pagina ziet. bestand is de naam van het SVG-bestand.
+﻿// dit zijn alle iconen op de pagina.
 var iconen = [
   { naam: "Aanmelden", bestand: "Aanmelden" },
   { naam: "Actueel", bestand: "Actueel" },
@@ -166,8 +165,14 @@ var iconen = [
   { naam: "Participatie plan", bestand: "ParticipatiePlan" },
   { naam: "Participatie uitvoering", bestand: "ParticipatieUitvoering" },
   { naam: "Paspoort", bestand: "Paspoort" },
-  { naam: "Paspoort ID-kaart gecombineerd", bestand: "PaspoortIdkaartGecombineerd" },
-  { naam: "Paspoort ID-kaart gecombineerd internationaal", bestand: "PaspoortIdkaartGecombineerdInternationaal" },
+  {
+    naam: "Paspoort ID-kaart gecombineerd",
+    bestand: "PaspoortIdkaartGecombineerd",
+  },
+  {
+    naam: "Paspoort ID-kaart gecombineerd internationaal",
+    bestand: "PaspoortIdkaartGecombineerdInternationaal",
+  },
   { naam: "Paspoort internationaal", bestand: "PaspoortInternationaal" },
   { naam: "Plattegrond", bestand: "Plattegrond" },
   { naam: "Polarisatie", bestand: "Polarisatie" },
@@ -195,7 +200,10 @@ var iconen = [
   { naam: "Speeltuin", bestand: "Speeltuin" },
   { naam: "Sport", bestand: "Sport" },
   { naam: "Sport culturele activiteit", bestand: "SportCultureleActiviteit" },
-  { naam: "Sportkleding muziekinstrumenten", bestand: "SportkledingMuziekinstrumenten" },
+  {
+    naam: "Sportkleding muziekinstrumenten",
+    bestand: "SportkledingMuziekinstrumenten",
+  },
   { naam: "Station sneltrein", bestand: "StationSneltrein" },
   { naam: "Station stoptrein", bestand: "StationStoptrein" },
   { naam: "Stookverbod", bestand: "Stookverbod" },
@@ -205,7 +213,10 @@ var iconen = [
   { naam: "Thuiswerken", bestand: "Thuiswerken" },
   { naam: "Toegankelijkheid", bestand: "Toegankelijkheid" },
   { naam: "Toeslag", bestand: "Toeslag" },
-  { naam: "Trouwen en geregistreerd partnerschap", bestand: "TrouwenEnGeregistreerdPartnerschap" },
+  {
+    naam: "Trouwen en geregistreerd partnerschap",
+    bestand: "TrouwenEnGeregistreerdPartnerschap",
+  },
   { naam: "Tuinbouw", bestand: "Tuinbouw" },
   { naam: "Uitbuiting", bestand: "Uitbuiting" },
   { naam: "Uittreksel", bestand: "Uittreksel" },
@@ -250,11 +261,15 @@ var iconen = [
   { naam: "Zoeken", bestand: "Zoeken" },
   { naam: "Zorgverzekering", bestand: "Zorgverzekering" },
   { naam: "Zwemabonnement", bestand: "Zwemabonnement" },
-  { naam: "Zwemmen", bestand: "Zwemmen" }
+  { naam: "Zwemmen", bestand: "Zwemmen" },
 ];
 
 // Elementen op de pagina.
 var iconenGrid = document.querySelector("#icon-grid");
+var categorieFilters = document.querySelector("#category-filters");
+var zoekveld = document.querySelector("#icon-search");
+var filterResultaat = document.querySelector("#filter-resultaat");
+var wisFiltersKnop = document.querySelector("#clear-filters");
 var popup = document.querySelector("#icon-dialog");
 var popupTitel = document.querySelector("#dialog-title");
 var voorbeeld = document.querySelector("#icon-preview");
@@ -264,6 +279,87 @@ var kopieerKnop = document.querySelector("#copy-svg");
 var downloadKnop = document.querySelector("#download-svg");
 var gekozenIcoon;
 var gekozenVariant = "Line";
+var categorieRegels = [
+  {
+    naam: "Afval & duurzaamheid",
+    zoekwoorden: ["afval", "recycle", "duurzaam", "energie", "isolatie", "milieu", "stookverbod"],
+  },
+  {
+    naam: "Mobiliteit & verkeer",
+    zoekwoorden: ["verkeer", "auto", "fiets", "parkeren", "parkeer", "station", "mobiliteit", "vervoer", "veerboot", "laadstation", "elektrisch rijden", "verkeerslicht"],
+  },
+  {
+    naam: "Wonen & omgeving",
+    zoekwoorden: ["woning", "huis", "wonen", "bouwen", "bouw", "omgeving", "wijk", "straat", "riool", "onderhoud", "bladeren", "boom", "bomen", "tuin", "natuur", "landschap", "monument", "buitengebied", "erfpacht", "hoogbouw", "hoog water", "werkzaamheden"],
+  },
+  {
+    naam: "Zorg & welzijn",
+    zoekwoorden: ["zorg", "gezondheid", "welzijn", "wmo", "rolstoel", "hulpmiddel", "hulp", "eenzaamheid", "uitbuiting", "huiselijk geweld", "intimidatie", "verslaving", "vluchtelingen", "vaccinatie", "sociaal"],
+  },
+  {
+    naam: "Onderwijs & gezin",
+    zoekwoorden: ["onderwijs", "school", "kind", "familie", "jeugd", "geboorte", "leerlingen"],
+  },
+  {
+    naam: "Geld & werk",
+    zoekwoorden: ["werk", "inkomen", "geld", "belasting", "begroting", "betaaldatum", "uitkering", "portemonnee", "schuld", "economie", "subsidie", "regeling", "kosten", "marktgelden", "prijskaartje", "vergoeding", "toeslag", "ondernemen", "kopen", "verkopen", "hondenbelasting", "woz"],
+  },
+  {
+    naam: "Cultuur & vrije tijd",
+    zoekwoorden: ["cultuur", "sport", "evenement", "museum", "recreatie", "wandelen", "zwemmen", "zwemabonnement", "strand", "speeltuin", "erfgoed", "koningsdag", "kerst", "sinterklaas", "bevrijding", "herdenking", "airborne", "f1"],
+  },
+  {
+    naam: "Bestuur & dienstverlening",
+    zoekwoorden: ["gemeente", "raad", "burgemeester", "politiek", "verkiezing", "vergunning", "paspoort", "id-kaart", "rijbewijs", "trouwen", "overlijden", "klacht", "bezwaar", "melding", "contact", "documenten", "bericht", "formulier", "inloggen", "aanmelden", "openingstijden", "uittreksel", "participatie", "informatie", "dossier", "agenda", "vergaderen", "vragen", "kennis", "nieuwsbrief", "enquete", "gebruiker", "gegevenswoordenboek", "over de stad", "uw gemeente"],
+  },
+];
+
+function categorieVoorIcoon(icoon) {
+  var zoektekst = (icoon.naam + " " + icoon.bestand).toLowerCase();
+
+  for (var i = 0; i < categorieRegels.length; i++) {
+    for (var j = 0; j < categorieRegels[i].zoekwoorden.length; j++) {
+      if (zoektekst.indexOf(categorieRegels[i].zoekwoorden[j]) !== -1) {
+        return categorieRegels[i].naam;
+      }
+    }
+  }
+
+  return "Overig";
+}
+
+function maakCategorieFilters() {
+  var aantallen = {};
+
+  for (var i = 0; i < iconen.length; i++) {
+    var categorie = categorieVoorIcoon(iconen[i]);
+    aantallen[categorie] = (aantallen[categorie] || 0) + 1;
+  }
+
+  var alleCategorieen = categorieRegels.map(function (regel) {
+    return regel.naam;
+  });
+  alleCategorieen.push("Overig");
+
+  for (var j = 0; j < alleCategorieen.length; j++) {
+    var naam = alleCategorieen[j];
+    if (!aantallen[naam]) {
+      continue;
+    }
+
+    var label = document.createElement("label");
+    var checkbox = document.createElement("input");
+    var tekst = document.createElement("span");
+
+    checkbox.type = "checkbox";
+    checkbox.value = naam;
+    checkbox.addEventListener("change", toonGefilterdeIconen);
+    tekst.textContent = naam + " (" + aantallen[naam] + ")";
+    label.appendChild(checkbox);
+    label.appendChild(tekst);
+    categorieFilters.appendChild(label);
+  }
+}
 
 // Maak het pad naar het SVG-bestand.
 function maakPad(variant, bestandsnaam) {
@@ -289,11 +385,51 @@ function maakIcoonKnop(icoon) {
   iconenGrid.appendChild(knop);
 }
 
-// Toon alle iconen op de pagina.
-function toonIconen() {
+function toonGefilterdeIconen() {
+  var zoekterm = zoekveld.value.trim().toLowerCase();
+  var geselecteerdeCategorieen = categorieFilters.querySelectorAll("input:checked");
+  var zichtbareIconen = [];
+
   for (var i = 0; i < iconen.length; i++) {
-    maakIcoonKnop(iconen[i]);
+    var icoon = iconen[i];
+    var pastBijZoekterm = (icoon.naam + " " + icoon.bestand).toLowerCase().indexOf(zoekterm) !== -1;
+    var pastBijCategorie = geselecteerdeCategorieen.length === 0;
+
+    for (var j = 0; j < geselecteerdeCategorieen.length; j++) {
+      if (categorieVoorIcoon(icoon) === geselecteerdeCategorieen[j].value) {
+        pastBijCategorie = true;
+        break;
+      }
+    }
+
+    if (pastBijZoekterm && pastBijCategorie) {
+      zichtbareIconen.push(icoon);
+    }
   }
+
+  iconenGrid.textContent = "";
+  for (var k = 0; k < zichtbareIconen.length; k++) {
+    maakIcoonKnop(zichtbareIconen[k]);
+  }
+
+  filterResultaat.textContent = zichtbareIconen.length + " van " + iconen.length + " iconen";
+}
+
+function wisFilters() {
+  zoekveld.value = "";
+  var selecties = categorieFilters.querySelectorAll("input:checked");
+  for (var i = 0; i < selecties.length; i++) {
+    selecties[i].checked = false;
+  }
+  toonGefilterdeIconen();
+}
+
+// Toon de iconen die bij de huidige filters passen.
+function toonIconen() {
+  maakCategorieFilters();
+  zoekveld.addEventListener("input", toonGefilterdeIconen);
+  wisFiltersKnop.addEventListener("click", wisFilters);
+  toonGefilterdeIconen();
 }
 
 // Open de popup en laad het gekozen icoon.
@@ -379,7 +515,8 @@ kopieerKnop.onclick = function () {
     window.isSecureContext
   ) {
     try {
-      navigator.clipboard.writeText(svgCode.value)
+      navigator.clipboard
+        .writeText(svgCode.value)
         .then(function () {
           melding.textContent = "SVG-code gekopieerd.";
         })
